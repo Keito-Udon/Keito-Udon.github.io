@@ -5,4 +5,4 @@ tags: [Astro, GitHub Pages]
 ---
 
 これまでの制作物をまとめるポートフォリオサイトを，Astroで作り始めました．
-GitHub Pagesで公開し，制作物はMarkdownで管理して，1件ずつ追加できるようにしています．
+GitHub Pagesで公開し，制作物はMarkdownで管理しています．
