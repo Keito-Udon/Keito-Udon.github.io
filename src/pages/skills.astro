@@ -53,5 +53,15 @@ const usedIn = (tech: string) => works.filter((w) => w.data.tech.includes(tech))
     </section>
   ))}
 
-  {/* TODO（本人）：資格（基本情報技術者など）があれば「資格」の節を追加する． */}
+  <section>
+    <h2>資格</h2>
+    <table>
+      <thead>
+        <tr><th>資格</th><th>取得年月</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>基本情報技術者</td><td>2022年10月</td></tr>
+      </tbody>
+    </table>
+  </section>
 </Base>

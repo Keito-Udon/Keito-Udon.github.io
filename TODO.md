@@ -12,9 +12,6 @@
 ### 表記
 - [ ] 名前の表記をそろえる．トップの見出しは「Keito Maeno」，タブ名・ヘッダー・フッターは「Keito Udon」になっている（src/pages/index.astro，src/layouts/Base.astro）．
 
-### Skills（src/pages/skills.astro）
-- [ ] 資格があれば「資格」の節を追加する．
-
 ### Works（src/content/works/）
 各成果物に「詰まった点と解決」の節を足す．技術を選んだ理由，詰まった点，解決までの手順を書くと，伸び方を想像してもらいやすい（portfolio-plan.mdの参考文献[3]）．
 - [ ] kakeibo-app.md：詰まった点と解決を2〜3件
@@ -25,6 +22,7 @@
 - [x] 研究のテーマを「画像認識AIの頑健性向上（AIセキュリティ）」に更新した．
 - [x] プロフィールREADMEにサイトへのリンクを追加した．
 - [x] kakeibo-appとMazda_NSGA2にDescriptionを設定した．
+- [x] Skillsに資格（基本情報技術者，2022年10月）を追加した．
 
 ## 非公開にしているもの
 - Works：management-devices.md，job-hunter.md（`draft: true`）．載せるときは`draft: true`の行を消す．
