@@ -1,0 +1,63 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = '新卒SE職を志望する大学院生のポートフォリオです．制作物と開発の記録をまとめています．' } = Astro.props;
+const siteName = 'Keito Udon Portfolio';
+const pageTitle = title ? `${title} | ${siteName}` : siteName;
+
+const nav = [
+  { href: '/', label: 'Top' },
+  { href: '/about/', label: 'About' },
+  { href: '/skills/', label: 'Skills' },
+  { href: '/works/', label: 'Works' },
+  { href: '/log/', label: 'Log' },
+  { href: '/contact/', label: 'Contact' },
+];
+
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <a class="brand" href="/">Keito Udon</a>
+        <nav aria-label="メイン">
+          <ul class="nav">
+            {nav.map((item) => (
+              <li>
+                <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <div class="container">
+        <slot />
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        © {new Date().getFullYear()} Keito Udon · <a href="https://github.com/Keito-Udon">GitHub</a>
+      </div>
+    </footer>
+  </body>
+</html>

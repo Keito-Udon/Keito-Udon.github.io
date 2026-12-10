@@ -1,0 +1,25 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const entries = (await getCollection('log')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const rendered = await Promise.all(entries.map(async (entry) => ({ entry, Content: (await render(entry)).Content })));
+const fmt = (d: Date) => d.toISOString().slice(0, 10);
+---
+
+<Base title="Log">
+  <h1>Log</h1>
+  <p class="lead">学習と開発の記録です．新しい順に並べています．</p>
+  <ul class="log-list">
+    {rendered.map(({ entry, Content }) => (
+      <li>
+        <time datetime={fmt(entry.data.date)}>{fmt(entry.data.date)}</time>
+        <h3>{entry.data.title}</h3>
+        <div class="prose"><Content /></div>
+        {entry.data.tags.length > 0 && (
+          <ul class="tags">{entry.data.tags.map((t) => <li>{t}</li>)}</ul>
+        )}
+      </li>
+    ))}
+  </ul>
+</Base>

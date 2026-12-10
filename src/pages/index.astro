@@ -1,0 +1,44 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import WorkCard from '../components/WorkCard.astro';
+
+const works = (await getCollection('works')).sort((a, b) => a.data.order - b.data.order);
+const logs = (await getCollection('log')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3);
+const fmt = (d: Date) => d.toISOString().slice(0, 10);
+---
+
+<Base>
+  <h1>Keito Udon</h1>
+  <p class="lead">情報系の大学院生です．新卒でSE職を志望しています．</p>
+  <p>
+    研究室の困りごとや身近な課題を題材に，企画から設計，実装，運用まで進めた制作物があります．
+    このサイトでは，制作物ごとに「なぜ作ったか」「なぜその技術を選んだか」「どう解決したか」をまとめています．
+  </p>
+
+  <h2>目次</h2>
+  <table>
+    <tbody>
+      <tr><th><a href="/about/">About</a></th><td>プロフィールと研究内容</td></tr>
+      <tr><th><a href="/skills/">Skills</a></th><td>使える技術と，それを使った制作物</td></tr>
+      <tr><th><a href="/works/">Works</a></th><td>制作物の一覧と詳細</td></tr>
+      <tr><th><a href="/log/">Log</a></th><td>学習・開発の記録</td></tr>
+      <tr><th><a href="/contact/">Contact</a></th><td>連絡先</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Works</h2>
+  <div class="grid">
+    {works.map((work) => <WorkCard work={work} />)}
+  </div>
+
+  <h2>最近の記録</h2>
+  <ul class="log-list">
+    {logs.map((entry) => (
+      <li>
+        <time datetime={fmt(entry.data.date)}>{fmt(entry.data.date)}</time>
+        <div><a href="/log/">{entry.data.title}</a></div>
+      </li>
+    ))}
+  </ul>
+</Base>

@@ -1,0 +1,57 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const works = (await getCollection('works')).sort((a, b) => a.data.order - b.data.order);
+
+// 分類と技術名．技術名は各Worksの tech と同じ表記にすると，使用した制作物が自動で表示される．
+const groups: { label: string; items: string[] }[] = [
+  { label: '言語', items: ['Python', 'TypeScript', 'JavaScript', 'HTML / CSS', 'Bash'] },
+  { label: 'フロントエンド', items: ['React', 'Next.js', 'Tailwind CSS', 'Jinja2'] },
+  { label: 'バックエンド', items: ['Node.js', 'Express', 'Flask', 'Auth.js'] },
+  { label: 'データベース', items: ['SQLite', 'PostgreSQL', 'Prisma'] },
+  { label: 'テスト', items: ['Vitest', 'Playwright', 'pytest'] },
+  { label: 'インフラ・ツール', items: ['Docker', 'nginx', 'Linux', 'Git / GitHub', 'pm2', 'Tailscale Funnel'] },
+  { label: '最適化・研究', items: ['NSGA-II', 'Platypus'] },
+];
+
+const usedIn = (tech: string) => works.filter((w) => w.data.tech.includes(tech));
+---
+
+<Base title="Skills">
+  <h1>Skills</h1>
+  <p class="lead">使える技術と，その技術を使った制作物です．</p>
+
+  {groups.map((group) => (
+    <section>
+      <h2>{group.label}</h2>
+      <table>
+        <thead>
+          <tr><th>技術</th><th>使った制作物</th></tr>
+        </thead>
+        <tbody>
+          {group.items.map((tech) => {
+            const list = usedIn(tech);
+            return (
+              <tr>
+                <td>{tech}</td>
+                <td>
+                  {list.length === 0
+                    ? '－'
+                    : list.map((w, i) => (
+                        <>
+                          {i > 0 && '，'}
+                          <a href={`/works/${w.id}/`}>{w.data.title}</a>
+                        </>
+                      ))}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </section>
+  ))}
+
+  {/* TODO（本人）：資格（基本情報技術者など）があれば「資格」の節を追加する． */}
+</Base>
