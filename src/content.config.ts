@@ -14,6 +14,8 @@ const works = defineCollection({
     repo: z.string().url().optional(),
     demo: z.string().url().optional(),
     order: z.number(),
+    // true にすると Works，Skills，Top に載らない（ファイルは残す）
+    draft: z.boolean().default(false),
   }),
 });
 

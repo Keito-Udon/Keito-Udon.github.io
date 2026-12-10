@@ -7,7 +7,7 @@
 
 | パス | 内容 |
 |---|---|
-| `src/pages/` | 各ページ（Top，About，Skills，Works，Log，Contact） |
+| `src/pages/` | 各ページ（Top，About，Skills，Works，Log）．`_`で始まるファイルは公開されない |
 | `src/content/works/` | 制作物．Markdownを1つ足すとWorksに載る |
 | `src/content/log/` | 学習・開発記録．日付付きのMarkdownを足す |
 | `src/content.config.ts` | 制作物と記録の項目（frontmatter）の定義 |
@@ -27,6 +27,7 @@ category: Webアプリ
 tech: [TypeScript, Next.js]   # Skillsページと同じ表記にすると自動でひも付く
 repo: https://github.com/Keito-Udon/<repo>
 order: 5   # 一覧での並び順
+draft: true   # 任意．載せずに残しておく場合
 ---
 ```
 

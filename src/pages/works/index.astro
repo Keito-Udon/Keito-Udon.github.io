@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import WorkCard from '../../components/WorkCard.astro';
 
-const works = (await getCollection('works')).sort((a, b) => a.data.order - b.data.order);
+const works = (await getCollection('works', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
 ---
 
 <Base title="Works">

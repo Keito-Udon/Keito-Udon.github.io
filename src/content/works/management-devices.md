@@ -5,6 +5,7 @@ status: 公開中
 category: 業務ツール
 tech: [Python, Flask, SQLite, Jinja2, Docker, pytest]
 repo: https://github.com/Keito-Udon/ManagementDevices
+draft: true
 order: 2
 ---
 

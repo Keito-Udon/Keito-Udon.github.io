@@ -10,11 +10,11 @@
 ## Skills（src/pages/skills.astro）
 - [ ] 資格があれば「資格」の節を追加する．
 
-## Contact（src/pages/contact.astro）
-- [ ] 公開してよい連絡先（メールアドレスなど）を決めて追記する．
-
 ## Works（src/content/works/）
 各成果物に「詰まった点と解決」の節を足す．技術を選んだ理由，詰まった点，解決までの手順を書くと，伸び方を想像してもらいやすい（portfolio-plan.mdの参考文献[3]）．
 - [ ] kakeibo-app.md：詰まった点と解決を2〜3件
-- [ ] management-devices.md：詰まった点と解決を2〜3件，研究室で使ってみた反応
 - [ ] mazda-nsga2.md：取り組んだきっかけ，得られた結果，工夫した点
+
+## 非公開にしているもの
+- Works：management-devices.md，job-hunter.md（`draft: true`）．載せるときは`draft: true`の行を消す．
+- Contactページ：連絡先を載せない方針のため，`src/pages/_contact.astro`に名前を変えて公開対象から外している．

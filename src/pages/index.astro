@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import WorkCard from '../components/WorkCard.astro';
 
-const works = (await getCollection('works')).sort((a, b) => a.data.order - b.data.order);
+const works = (await getCollection('works', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
 const logs = (await getCollection('log')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3);
 const fmt = (d: Date) => d.toISOString().slice(0, 10);
 ---
@@ -23,7 +23,6 @@ const fmt = (d: Date) => d.toISOString().slice(0, 10);
       <tr><th><a href="/skills/">Skills</a></th><td>使える技術と，それを使った制作物</td></tr>
       <tr><th><a href="/works/">Works</a></th><td>制作物の一覧と詳細</td></tr>
       <tr><th><a href="/log/">Log</a></th><td>学習・開発の記録</td></tr>
-      <tr><th><a href="/contact/">Contact</a></th><td>連絡先</td></tr>
     </tbody>
   </table>
 

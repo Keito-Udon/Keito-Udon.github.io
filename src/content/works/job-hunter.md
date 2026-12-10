@@ -4,6 +4,7 @@ summary: 研究室という閉じた範囲で，同期の就活情報やOB/OGの
 status: 企画中
 category: Webアプリ
 tech: []
+draft: true
 order: 4
 ---
 
