@@ -1,19 +1,30 @@
 # 本人が記入する項目
 
-サイトの公開前後に，本人にしか書けない内容を埋める．書いたら行頭を [x] にする．
+サイトの公開後に，本人にしか書けない内容を埋める．書いたら行頭を [x] にする．
+（最終更新：2026年12月10日）
 
-## About（src/pages/about.astro）
-- [ ] 所属名の正式表記を確認する．学年と卒業予定年月を追記する．
-- [ ] 研究の概要を2〜3文で書く（何が問題で，何を明らかにしようとしているか）．
+## 未対応
+
+### About（src/pages/about.astro）
 - [ ] 「今後の展望」を書き，コメントを外して公開する（SEとして携わりたい業務，伸ばしたい技術）．
+- [ ] 研究内容を2〜3文に広げるか決める（何が問題で，何を明らかにしようとしているか）．今は1文．
 
-## Skills（src/pages/skills.astro）
+### 表記
+- [ ] 名前の表記をそろえる．トップの見出しは「Keito Maeno」，タブ名・ヘッダー・フッターは「Keito Udon」になっている（src/pages/index.astro，src/layouts/Base.astro）．
+
+### Skills（src/pages/skills.astro）
 - [ ] 資格があれば「資格」の節を追加する．
 
-## Works（src/content/works/）
+### Works（src/content/works/）
 各成果物に「詰まった点と解決」の節を足す．技術を選んだ理由，詰まった点，解決までの手順を書くと，伸び方を想像してもらいやすい（portfolio-plan.mdの参考文献[3]）．
 - [ ] kakeibo-app.md：詰まった点と解決を2〜3件
 - [ ] mazda-nsga2.md：取り組んだきっかけ，得られた結果，工夫した点
+
+## 完了
+- [x] 所属を確認した（記入用のコメントは本人が削除）．
+- [x] 研究のテーマを「画像認識AIの頑健性向上（AIセキュリティ）」に更新した．
+- [x] プロフィールREADMEにサイトへのリンクを追加した．
+- [x] kakeibo-appとMazda_NSGA2にDescriptionを設定した．
 
 ## 非公開にしているもの
 - Works：management-devices.md，job-hunter.md（`draft: true`）．載せるときは`draft: true`の行を消す．
