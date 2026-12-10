@@ -1,5 +1,26 @@
 ---
 import Base from '../layouts/Base.astro';
+
+// 研究業績．
+const publications = [
+  {
+    kind: '論文誌（Letter）',
+    title: 'Defense Against Physical Adversarial Attacks via Projection-Based Re-Attack',
+    venue: 'IEICE Transactions on Information and Systems，2026年10月採録（早期公開）',
+    href: 'https://www.jstage.jst.go.jp/article/transinf/advpub/0/advpub_2026MUL0001/_article/-char/ja/',
+  },
+  {
+    kind: '国内発表',
+    title: '光摂動を用いた投光型再攻撃による敵対的事例矯正に関する基礎検討',
+    venue: '人工知能学会全国大会（第40回），2026年6月',
+    href: 'https://www.jstage.jst.go.jp/article/pjsai/JSAI2026/0/JSAI2026_1M5GS11x03/_pdf',
+  },
+  {
+    kind: '国内発表',
+    title: '投光型再攻撃による敵対的事例の矯正に関する基礎検討',
+    venue: '情報処理学会 第88回全国大会，2026年3月',
+  },
+];
 ---
 
 <Base title="About">
@@ -15,6 +36,17 @@ import Base from '../layouts/Base.astro';
 
   <h2>研究内容</h2>
   <p>画像認識AIの頑健性向上に関する研究に取り組んでいます．</p>
+
+  <h2>研究業績</h2>
+  <ol class="pubs">
+    {publications.map((p) => (
+      <li>
+        <span class="badge">{p.kind}</span>
+        <div class="pub-title">{p.href ? <a href={p.href}>{p.title}</a> : p.title}</div>
+        <div class="pub-venue">{p.venue}</div>
+      </li>
+    ))}
+  </ol>
 
   {/*
     TODO（本人）：「今後の展望」を書いたら，このコメントを外して公開する．

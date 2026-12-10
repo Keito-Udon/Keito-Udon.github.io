@@ -23,6 +23,11 @@
 - [x] プロフィールREADMEにサイトへのリンクを追加した．
 - [x] kakeibo-appとMazda_NSGA2にDescriptionを設定した．
 - [x] Skillsに資格（基本情報技術者，2022年10月）を追加した．
+- [x] トップに経歴（Career）のタイムラインを追加し，Aboutに研究業績を追加した．
+
+## 経歴の更新方法
+- 経歴は`src/data/career.ts`の配列に，古い順で足す．末尾の項目が最新として扱われ，矢印と塗りつぶしの点が自動で付く．
+- 研究業績は`src/pages/about.astro`の`publications`に，新しい順で足す．
 
 ## 非公開にしているもの
 - Works：management-devices.md，job-hunter.md（`draft: true`）．載せるときは`draft: true`の行を消す．

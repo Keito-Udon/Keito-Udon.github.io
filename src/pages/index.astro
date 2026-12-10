@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import WorkCard from '../components/WorkCard.astro';
+import Career from '../components/Career.astro';
 
 const works = (await getCollection('works', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
 const logs = (await getCollection('log')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3);
@@ -13,17 +14,20 @@ const fmt = (d: Date) => d.toISOString().slice(0, 10);
   <p class="lead">情報系の大学院生です．</p>
   <p>
     研究室の困りごとや身近な課題を題材に，企画から設計，実装，運用まで行っています．
+    現在は，研究と並行して開発力を鍛えています．
   </p>
 
   <h2>目次</h2>
   <table>
     <tbody>
-      <tr><th><a href="/about/">About</a></th><td>プロフィールと研究内容</td></tr>
+      <tr><th><a href="/about/">About</a></th><td>プロフィール，研究内容，研究業績</td></tr>
       <tr><th><a href="/skills/">Skills</a></th><td>技術スタックと成果物</td></tr>
       <tr><th><a href="/works/">Works</a></th><td>制作物の一覧と詳細</td></tr>
       <tr><th><a href="/log/">Log</a></th><td>学習・開発の記録</td></tr>
     </tbody>
   </table>
+
+  <Career />
 
   <h2>Works</h2>
   <div class="grid">
