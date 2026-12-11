@@ -22,8 +22,8 @@ export const career: CareerItem[] = [
     year: '2025', month: '.04', start: '2025-04', kind: 'research',
     title: 'AIセキュリティの研究を開始', note: '画像認識AIの頑健性向上を目指す',
   },
-  { year: '2026', month: '.03', start: '2026-03', kind: 'research', title: '情報処理学会 全国大会で発表', note: '第88回全国大会' },
-  { year: '2026', month: '.06', start: '2026-06', kind: 'research', title: '人工知能学会 全国大会で発表', note: '第40回全国大会' },
+  { year: '2026', month: '.03', start: '2026-03', kind: 'research', title: '情報処理学会で発表', note: '第88回全国大会' },
+  { year: '2026', month: '.06', start: '2026-06', kind: 'research', title: '人工知能学会で発表', note: '第40回全国大会' },
   {
     year: '2026', month: '.10', start: '2026-10', kind: 'research', title: '論文誌に採録',
     note: 'IEICE Trans. Inf. & Syst.（Letter）',
