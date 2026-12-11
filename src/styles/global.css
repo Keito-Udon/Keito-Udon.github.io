@@ -122,7 +122,7 @@ th { color: var(--muted); font-weight: 600; white-space: nowrap; }
 
 .career-rail {
   list-style: none; margin: 0; padding: 28px 0 8px;
-  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 14px;
+  display: flex;
   position: relative;
 }
 /* 横に流れる線（左端から右端へ色が濃くなる） */
@@ -130,20 +130,23 @@ th { color: var(--muted); font-weight: 600; white-space: nowrap; }
   content: ""; position: absolute; left: 0; right: 0; top: 97px; height: 2px;
   background: linear-gradient(90deg, var(--line), var(--accent));
 }
-.career-item { display: flex; flex-direction: column; min-width: 0; }
+.career-item { display: flex; flex-direction: column; flex: 1 1 0; min-width: 0; margin-left: var(--gap, 0px); }
+/* 同じ年が続くときは年を薄くして，月だけを読ませる */
+.career-item.is-same-year .career-year { color: var(--line); }
+.career-item.is-same-year .career-year span { color: var(--muted); }
 .career-year {
-  font-size: 2rem; font-weight: 800; line-height: 1; letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums; height: 44px; display: flex; align-items: flex-end;
+  font-size: 1.7rem; font-weight: 800; line-height: 1; letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums; height: 44px; display: flex; align-items: flex-end; white-space: nowrap;
 }
-.career-year span { font-size: 0.85rem; font-weight: 600; color: var(--muted); margin-left: 3px; padding-bottom: 3px; letter-spacing: 0; }
+.career-year span { font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-left: 2px; padding-bottom: 3px; letter-spacing: 0; }
 .career-dot {
   width: 14px; height: 14px; margin: 18px 0 16px; border-radius: 50%; position: relative; z-index: 1;
   background: var(--bg); border: 3px solid var(--accent);
 }
-.career-card { flex: 1; padding: 14px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
+.career-card { flex: 1; padding: 12px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
 .career-kind { margin: 0 0 4px; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
-.career-card h3 { margin: 0; font-size: 0.95rem; line-height: 1.5; }
-.career-note { margin: 6px 0 0; font-size: 0.82rem; line-height: 1.65; color: var(--muted); }
+.career-card h3 { margin: 0; font-size: 0.88rem; line-height: 1.5; }
+.career-note { margin: 6px 0 0; font-size: 0.78rem; line-height: 1.65; color: var(--muted); }
 
 /* 最新の経歴：線の先に矢印を付ける */
 .career-rail::after {
@@ -182,9 +185,9 @@ th { color: var(--muted); font-weight: 600; white-space: nowrap; }
 
 /* 幅が狭いときは縦に並べる */
 @media (max-width: 720px) {
-  .career-rail { grid-template-columns: 1fr; gap: 0; padding-top: 12px; padding-left: 28px; }
+  .career-rail { flex-direction: column; padding-top: 12px; padding-left: 28px; }
   .career-rail::before { left: 6px; right: auto; top: 12px; bottom: 12px; width: 2px; height: auto; background: linear-gradient(180deg, var(--line), var(--accent)); }
-  .career-item { position: relative; padding-bottom: 22px; }
+  .career-item { position: relative; padding-bottom: 22px; margin-left: 0; margin-top: calc(var(--gap, 0px) / 2); }
   .career-dot { position: absolute; left: -28px; top: 10px; margin: 0; }
   .career-year { font-size: 1.5rem; height: auto; margin-bottom: 8px; }
   .career-rail::after {

@@ -1,5 +1,8 @@
 ---
-import { career, kindLabel } from '../data/career';
+import { career, kindLabel, monthsSincePrev } from '../data/career';
+
+// 時系列が分かる程度に，空いた月数に応じて間隔を少し広げる（上限あり．目盛りは描かない）
+const gapOf = (i: number) => (i === 0 ? 0 : Math.min(36, 8 + monthsSincePrev(i) * 2));
 ---
 
 <section class="career" aria-labelledby="career-heading">
@@ -9,7 +12,13 @@ import { career, kindLabel } from '../data/career';
   </div>
   <ol class="career-rail">
     {career.map((item, i) => (
-      <li class:list={['career-item', `is-${item.kind}`, { 'is-latest': i === career.length - 1 }]}>
+      <li
+        class:list={['career-item', `is-${item.kind}`, {
+          'is-latest': i === career.length - 1,
+          'is-same-year': i > 0 && career[i - 1].year === item.year,
+        }]}
+        style={`--gap: ${gapOf(i)}px`}
+      >
         <div class="career-year">
           {item.year}<span>{item.month}</span>
         </div>
