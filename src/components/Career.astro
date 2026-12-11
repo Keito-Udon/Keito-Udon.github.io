@@ -1,8 +1,8 @@
 ---
 import { career, kindLabel, monthsSincePrev } from '../data/career';
 
-// 時系列が分かる程度に，空いた月数に応じて間隔を少し広げる（上限あり．目盛りは描かない）
-const gapOf = (i: number) => (i === 0 ? 0 : Math.min(36, 8 + monthsSincePrev(i) * 2));
+// 時系列が分かるように，空いた月数1か月につき4px間隔を広げる（長い空白が目立ちすぎないよう上限あり．目盛りは描かない）
+const gapOf = (i: number) => (i === 0 ? 0 : Math.min(80, 8 + monthsSincePrev(i) * 4));
 ---
 
 <section class="career" aria-labelledby="career-heading">
@@ -10,26 +10,35 @@ const gapOf = (i: number) => (i === 0 ? 0 : Math.min(36, 8 + monthsSincePrev(i) 
     <p class="eyebrow">Career</p>
     <h2 id="career-heading">経歴</h2>
   </div>
-  <ol class="career-rail">
-    {career.map((item, i) => (
-      <li
-        class:list={['career-item', `is-${item.kind}`, {
-          'is-latest': i === career.length - 1,
-          'is-same-year': i > 0 && career[i - 1].year === item.year,
-        }]}
-        style={`--gap: ${gapOf(i)}px`}
-      >
-        <div class="career-year">
-          {item.year}<span>{item.month}</span>
-        </div>
-        <div class="career-dot" aria-hidden="true"></div>
-        <div class="career-card">
-          <p class="career-kind">{kindLabel[item.kind]}</p>
-          <h3>{item.title}</h3>
-          {item.note && <p class="career-note">{item.note}</p>}
-        </div>
-      </li>
-    ))}
-  </ol>
+  <div class="career-scroll" tabindex="0" role="region" aria-label="経歴（左右にスクロールできます）">
+    <ol class="career-rail">
+      {career.map((item, i) => (
+        <li
+          class:list={['career-item', `is-${item.kind}`, {
+            'is-latest': i === career.length - 1,
+            'is-same-year': i > 0 && career[i - 1].year === item.year,
+          }]}
+          style={`--gap: ${gapOf(i)}px`}
+        >
+          <div class="career-year">
+            {item.year}<span>{item.month}</span>
+          </div>
+          <div class="career-dot" aria-hidden="true"></div>
+          <div class="career-card">
+            <p class="career-kind">{kindLabel[item.kind]}</p>
+            <h3>{item.title}</h3>
+            {item.note && <p class="career-note">{item.note}</p>}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
   <p class="career-more"><a href="/about/">研究業績の詳細は About へ →</a></p>
 </section>
+
+<script>
+  // 最新の経歴が見えるよう，最初は右端までスクロールしておく（横スクロール表示のときだけ効く）
+  document.querySelectorAll<HTMLElement>('.career-scroll').forEach((el) => {
+    el.scrollLeft = el.scrollWidth;
+  });
+</script>
